@@ -1,0 +1,364 @@
+/* ========================================
+   NAVBAR COMPONENT
+   ======================================== */
+/* Navbar usada para navegação principal do site, exibindo o logo, links de navegação e ações do usuário. 
+O layout é responsivo, adaptando-se a diferentes tamanhos de tela usando flexbox e media queries. */
+
+.header {
+  /* Container principal do header, com fundo escuro e sombra para criar destaque. 
+  O header é fixo no topo da página para garantir que a navegação esteja sempre acessível. */
+  background-color: var(--color-neutral-900);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.navbar {
+    /* Container interno da navbar, com largura máxima definida para centralizar o conteúdo e layout flexível para organizar o logo, links de navegação e ações do usuário. 
+    O espaçamento entre os elementos é controlado por gap, e o padding garante um espaçamento adequado dentro da navbar. */
+  width: 100%;
+}
+
+.navbar__container {
+  /* Container interno da navbar, com largura máxima definida para centralizar o conteúdo e layout flexível para organizar o logo, links de navegação e ações do usuário.*/
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar__logo {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-neutral-50);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+.navbar__logo:hover {
+  color: var(--color-primary-500);
+}
+
+/* ========================================
+   HAMBURGER MENU (Mobile First)
+   ======================================== */
+   /* hamburger menu usado para exibir o menu de navegação em dispositivos móveis. 
+   O menu é ativado por um botão de hambúrguer, que se transforma em um ícone de "X" quando o menu está aberto. 
+   O menu é exibido como uma lista vertical que cobre toda a largura da tela, com links de navegação e ações do usuário organizados de forma clara e acessível. */
+
+.navbar__hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-sm);
+  margin-right: -var(--space-sm);
+}
+
+.navbar__hamburger-line {
+  width: 1.5rem;
+  height: 0.25rem;
+  background-color: var(--color-neutral-50);
+  transition: all var(--transition-normal);
+  transform-origin: center;
+}
+
+.navbar__hamburger.active .navbar__hamburger-line:nth-child(1) {
+  transform: translateY(0.65rem) rotate(45deg);
+}
+
+.navbar__hamburger.active .navbar__hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburger.active .navbar__hamburger-line:nth-child(3) {
+  transform: translateY(-0.65rem) rotate(-45deg);
+}
+
+/* ========================================
+   MENU (Mobile Vertical)
+   ======================================== */
+   /* menu usado para exibir os links de navegação em dispositivos móveis.*/
+
+.navbar__menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-neutral-800);
+  flex-direction: column;
+  padding: var(--space-md) 0;
+  list-style: none;
+  box-shadow: var(--shadow-lg);
+  animation: slideDown var(--transition-normal) ease-out;
+}
+
+.navbar__menu.active {
+  display: flex;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar__item {
+  width: 100%;
+}
+
+.navbar__link {
+  display: block;
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-neutral-50);
+  text-decoration: none;
+  transition: background-color var(--transition-normal);
+  border-left: var(--border-thick) solid transparent;
+  font-size: 1.15rem !important; /* Aumenta o texto (o padrão era 1rem) */
+  font-weight: 500;             /* Deixa a letra levemente mais encorpada */
+  letter-spacing: 0.5px;        /* Dá um leve espaço elegante entre as letras */
+}
+
+.navbar__sublink {
+  font-size: 1rem !important; /* Mantém o texto das subcategorias um pouco menor que o das categorias principais */
+}
+
+.navbar__link:hover, 
+.navbar__link:focus {
+  background-color: var(--color-neutral-700);
+  border-left-color: var(--color-primary-500);
+}
+
+.navbar__link:focus-visible {
+  outline: 3px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.navbar__actions {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 767px) { /* Ajustes para telas menores, como smartphones */
+   /* ajustes para telas menores, como smartphones, onde o layout da navbar é adaptado para melhor usabilidade. 
+   O menu de navegação é exibido como uma lista vertical que cobre toda a largura da tela, e as ações do usuário são organizadas de forma clara e acessível. */
+  .navbar__container {
+    flex-wrap: wrap;
+  }
+
+  .navbar__actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .navbar__actions .navbar__button {
+    flex: 1;
+  }
+
+  .navbar__actions .navbar__cart {
+    width: auto;
+  }
+}
+
+.navbar__button { 
+  /* botão usado para ações como "Login", "Registrar" ou "Sair". 
+  O botão tem um estilo de destaque com bordas arredondadas, cor de fundo neutra e um efeito de hover que muda a cor de fundo e a borda para criar um feedback visual claro. */
+  border: 1px solid var(--color-border-subtle);
+  background: transparent;
+  color: var(--color-neutral-50);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.navbar__button:hover,
+.navbar__button:focus {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-primary-500);
+}
+
+.navbar__button--active {
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+}
+
+.navbar__cart { /* ícone de carrinho usado para acessar o carrinho de compras.*/
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.85rem;
+  background-color: var(--color-primary-500);
+  color: var(--color-neutral-50);
+  border: none;
+  font-size: 1.1rem;
+}
+
+.navbar__user-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-muted);
+  color: var(--color-neutral-50);
+  font-size: 0.9rem;
+}
+
+.hide { /* classe utilitária para esconder elementos, usada para ocultar o menu de navegação em dispositivos móveis quando não está ativo. */
+  display: none !important;
+}
+
+.modal { /* modal usado para exibir conteúdo em uma sobreposição, como formulários de login, detalhes de produtos ou mensagens de confirmação.*/
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-sticky) + 10);
+}
+
+.modal--open { /* classe usada para abrir o modal, que exibe o conteúdo em uma sobreposição centralizada na tela. */
+  display: flex;
+}
+
+.modal__backdrop { /* plano de fundo do modal, que cobre toda a tela com uma cor semi-transparente para criar um efeito de foco no conteúdo do modal. */
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.modal__content { 
+  /* conteúdo do modal, que é posicionado acima do plano de fundo e tem um estilo de destaque com fundo branco, bordas arredondadas 
+  e sombra para criar uma aparência de cartão.*/
+  position: relative;
+  background: var(--color-neutral-50);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  width: min(var(--modal-max-width), calc(100% - var(--space-lg)));
+  box-shadow: var(--shadow-xl);
+  z-index: 1; /* Garante que o conteúdo do modal fique acima do plano de fundo. */
+}
+
+.modal__close { 
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  color: var(--color-neutral-900);
+  cursor: pointer;
+}
+
+.modal h2 {
+  margin-bottom: var(--space-md);
+}
+
+.form__error {
+  margin-top: var(--space-sm);
+  color: var(--color-danger-500);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  .navbar__hamburger {
+    display: none;
+  }
+
+  .navbar__menu {
+    display: flex !important;
+    position: static;
+    background-color: transparent;
+    flex-direction: row;
+    padding: 0;
+    gap: var(--space-lg);
+    box-shadow: none;
+    animation: none;
+    margin-right: auto;
+  }
+
+  .navbar__actions {
+    display: flex;
+  }
+
+  .navbar__item {
+    width: auto;
+  }
+
+  .navbar__link {
+    padding: var(--space-sm) var(--space-md);
+    border-left: none;
+    border-bottom: var(--border-normal) solid transparent;
+  }
+
+  .navbar__link:hover,
+  .navbar__link:focus {
+    background-color: transparent;
+    border-bottom-color: var(--color-primary-500);
+  }
+}
+
+
+/* ========================================
+   DROPDOWN MENU - ATUALIZADO PARA CLIQUE
+   ======================================== */
+
+.navbar__dropdown {
+  position: relative;
+}
+
+/* O submenu começa sempre escondido */
+.navbar__submenu {
+  display: none;
+  list-style: none;
+  background-color: var(--color-navbar-bg); /* Mantém o fundo escuro padrão */
+  z-index: 999;
+}
+
+/* Exibe o submenu apenas quando a classe .active for injetada pelo JavaScript */
+.navbar__dropdown.active .navbar__submenu {
+  display: block;
+}
+
+/* --- Ajuste Responsivo para Celular (Mobile) --- */
+@media (max-width: 767px) {
+  .navbar__submenu {
+    position: static; /* Faz com que as categorias empurrem o menu para baixo em vez de flutuar por cima */
+    width: 100%;
+    padding-left: var(--space-md); /* Dá um recuo visual elegante nas subcategorias */
+    box-shadow: none;
+    border-radius: 0;
+    background-color: var(--color-navbar-menu); /* Um tom levemente diferente para destacar no mobile */
+  }
+}
+
+/* --- Ajuste Responsivo para Computador (Desktop) --- */
+@media (min-width: 768px) {
+  .navbar__submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: var(--dropdown-min-width);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-dropdown);
+  }
+}

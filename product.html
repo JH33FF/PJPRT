@@ -1,0 +1,188 @@
+
+
+
+
+<!--PAGINA QUE EXIBE OS DETALHES DE UM PRODUTO-->
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto - Arena Multimarcas</title>
+  <link rel="stylesheet" href="css/tokens/main.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/form.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body>
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar__container">
+      <a href="index.html" class="navbar__logo">Arena Multimarcas</a>
+      <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line"></span>
+      </button>
+      <ul class="navbar__menu" id="navbarMenu">
+        <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
+        <li class="navbar__item navbar__dropdown">
+          <a href="#" class="navbar__link">Categorias</a>
+          <ul class="navbar__submenu">
+            <li><a href="camisetas.html" class="navbar__sublink">Camisetas</a></li>
+            <li><a href="calcas.html" class="navbar__sublink">Calças</a></li>
+            <li><a href="tenis.html" class="navbar__sublink">Tênis</a></li>
+            <li><a href="relogios.html" class="navbar__sublink">Relógios</a></li>
+            <li><a href="mochilas.html" class="navbar__sublink">Mochilas</a></li>
+            <li><a href="departamento.html" class="navbar__sublink">Ver Todas</a></li>
+          </ul>
+        </li>
+        <li class="navbar__item"><a href="ofertas.html" class="navbar__link">Ofertas</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <button id="createAdBtn" class="navbar__button hide">Criar Anúncio</button>
+        <button id="loginTrigger" class="navbar__button">Login</button>
+        <button id="cartButton" class="navbar__cart hide" aria-label="Carrinho">🛒</button>
+        <span id="userBadge" class="navbar__user-badge hide">Visitante</span>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="main">
+  <section class="section">
+    <div class="product-detail container">
+      <div id="productContainer">Carregando produto...</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__column"><h4 class="footer__title">Categorias</h4>
+      <ul class="footer__list">
+        <li><a href="camisetas.html" class="footer__link">Camisetas</a></li>
+        <li><a href="calcas.html" class="footer__link">Calças</a></li>
+        <li><a href="tenis.html" class="footer__link">Calçados</a></li>
+        <li><a href="departamento.html" class="footer__link">Todas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p class="footer__copyright">© <span id="footerYear">2026</span> Arena Multimarcas. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="closeLoginModal" aria-label="Fechar">×</button>
+      <h2>Entrar no site</h2>
+      <form id="loginForm" class="form">
+        <label for="loginUser">Usuário</label>
+        <input type="text" id="loginUser" name="user" placeholder="admin ou cliente" required>
+        <label for="loginPassword">Senha</label>
+        <input type="password" id="loginPassword" name="password" placeholder="admim ou cliente" required>
+        <button type="submit" class="card__button">Entrar</button>
+        <p id="loginError" class="form__error" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="createAdModal" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="closeCreateAdModal" aria-label="Fechar">×</button>
+      <h2>Criar Anúncio</h2>
+      <form id="createAdForm" class="form">
+        <label for="adTitle">Título</label>
+        <input type="text" id="adTitle" name="title" required>
+
+        <label for="adDescription">Descrição</label>
+        <textarea id="adDescription" name="description" rows="3" required></textarea>
+
+        <label for="adCategory">Categoria</label>
+        <select id="adCategory" name="category" required>
+          <option value="camisetas">Camisetas</option>
+          <option value="calcas">Calças</option>
+          <option value="tenis">Tênis</option>
+          <option value="relogios">Relógios</option>
+          <option value="mochilas">Mochilas</option>
+          <option value="ofertas">Ofertas</option>
+          <option value="departamento">Departamento</option>
+        </select>
+
+        <label for="adPrice">Preço (R$)</label>
+        <input type="number" id="adPrice" name="price" min="0" step="0.01" required>
+
+        <label for="adStock">Estoque</label>
+        <input type="number" id="adStock" name="stock" min="0" step="1" required>
+
+        <label for="adImageUrl">Link da imagem</label>
+        <input type="url" id="adImageUrl" name="imageUrl" placeholder="https://...">
+
+        <label for="adImageFile">Ou anexar imagem (.jpg, .png)</label>
+        <input type="file" id="adImageFile" name="imageFile" accept="image/*">
+
+        <button type="submit" class="card__button">Criar anúncio</button>
+        <p id="createAdError" class="form__error" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+<script src="js/main.js"></script>
+<script>
+
+<!-- SCRIPT PARA EXIBIR OS DETALHES DO PRODUTO SELECIONADO -->
+
+
+(function(){
+  function qs(key){
+    const params = new URLSearchParams(window.location.search);
+    return params.get(key);
+  }
+  const id = qs('id');
+  const container = document.getElementById('productContainer');
+  const products = JSON.parse(localStorage.getItem('arenaProducts') || '[]');
+  const prod = products.find(p => p.id === id);
+  if (!prod) {
+    container.innerHTML = '<p>Produto não encontrado.</p>';
+    return;
+  }
+  container.innerHTML = '';
+  const wrapper = document.createElement('div');
+  wrapper.className = 'product-detail__wrap';
+  const img = document.createElement('img');
+  img.src = prod.image;
+  img.alt = prod.title;
+  img.style.maxWidth = '400px';
+  const h1 = document.createElement('h1');
+  h1.textContent = prod.title;
+  const p = document.createElement('p');
+  p.textContent = prod.description;
+  const price = document.createElement('div');
+  price.textContent = 'R$ ' + Number(prod.price).toFixed(2).replace('.',',');
+  const stock = document.createElement('div');
+  stock.textContent = 'Estoque: ' + prod.stock;
+  const btn = document.createElement('button');
+  btn.className = 'card__button add-to-cart';
+  btn.setAttribute('data-id', prod.id);
+  btn.textContent = 'Adicionar ao carrinho';
+  wrapper.appendChild(img);
+  wrapper.appendChild(h1);
+  wrapper.appendChild(p);
+  wrapper.appendChild(price);
+  wrapper.appendChild(stock);
+  wrapper.appendChild(btn);
+  container.appendChild(wrapper);
+})();
+</script>
+</body>
+</html>

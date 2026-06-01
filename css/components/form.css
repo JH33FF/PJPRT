@@ -1,0 +1,38 @@
+
+/* ========================================
+   FORM
+   ======================================== */
+   /* estilo base para formulários, definindo a largura máxima, centralização e layout em grid para organizar os campos do formulário com espaçamento consistente. */
+
+form {
+  max-width: var(--form-max-width);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.form label {
+  display: block;
+  width: 100%;
+  font-weight: var(--fw-medium);
+  margin-bottom: var(--space-2xs);
+  color: var(--color-text);
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  padding: var(--space-2xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+.form button {
+  width: auto;
+  justify-self: start;
+}
+
